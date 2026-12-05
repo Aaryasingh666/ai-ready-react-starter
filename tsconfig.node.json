@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler", // ✅ 'Node' ya 'node10' nahi
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true // 👈 ye Error 2 ke liye bhi zaroori hai
+  },
+  "include": ["vite.config.ts"]
+}

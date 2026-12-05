@@ -1,0 +1,64 @@
+import { useState, type FormEvent } from "react";
+import { update{{pascalCase name}}, type Update{{pascalCase name}}Input } from "@/services/{{plural}}";
+import toast from "react-hot-toast";
+
+const {{pascalCase name}}EditForm = () => {
+  const [id, setId] = useState("");
+  const [form, setForm] = useState<Update{{pascalCase name}}Input>({});
+  const [submitting, setSubmitting] = useState(false);
+
+  const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  };
+
+  const onSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!id) return toast.error("ID required");
+    setSubmitting(true);
+    try {
+      const updated = await update{{pascalCase name}}(id, form);
+      toast.success(`{{pascalCase name}} ${updated.id} updated`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Update failed");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  return (
+    <form onSubmit={onSubmit} style=\{{ display: "grid", gap: 12, maxWidth: 400 }}>
+      <input
+        placeholder="{{pascalCase name}} ID (e.g. 1)"
+        value={id}
+        onChange={(e) => setId(e.target.value)}
+        required
+        style={inputStyle}
+      />
+      <input
+        name="name"
+        placeholder="New name (optional)"
+        value={form.name ?? ""}
+        onChange={onChange}
+        style={inputStyle} />
+      <input
+        name="description"
+        placeholder="New description (optional)"
+        value={form.description ?? ""}
+        onChange={onChange}
+        style={inputStyle} />
+      <button type="submit" disabled={submitting} style=\{{ padding: 8 }}>
+        {submitting ? "Updating…" : "Update {{pascalCase name}}"}
+      </button>
+    </form>
+  );
+};
+
+const inputStyle = {
+  padding: 8,
+  border: "1px solid #444",
+  borderRadius: 6,
+  background: "transparent",
+  color: "inherit",
+};
+
+export default {{pascalCase name}}EditForm;

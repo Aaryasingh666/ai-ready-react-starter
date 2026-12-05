@@ -1,0 +1,30 @@
+import { api } from "./api";
+import type { {{pascalCase name}}, Create{{pascalCase name}}Input } from "@/types/{{name}}";
+
+export type Update{{pascalCase name}}Input = Partial<Create{{pascalCase name}}Input>;
+
+// ─── GET /{{plural}} ────────────────────────────────────
+export const get{{pascalCase plural}} = (signal?: AbortSignal) =>
+  api<{{pascalCase name}}[]>("/{{plural}}", { signal });
+
+// ─── GET /{{plural}}/:id ────────────────────────────────
+export const get{{pascalCase name}} = (id: number | string, signal?: AbortSignal) =>
+  api<{{pascalCase name}}>(`/{{plural}}/${id}`, { signal });
+
+// ─── POST /{{plural}} ───────────────────────────────────
+export const create{{pascalCase name}} = (data: Create{{pascalCase name}}Input) =>
+  api<{{pascalCase name}}>("/{{plural}}", {
+    method: "POST",
+    body: JSON.stringify(data),
+  });
+
+// ─── PUT /{{plural}}/:id ────────────────────────────────
+export const update{{pascalCase name}} = (id: number | string, data: Update{{pascalCase name}}Input) =>
+  api<{{pascalCase name}}>(`/{{plural}}/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(data),
+  });
+
+// ─── DELETE /{{plural}}/:id ─────────────────────────────
+export const delete{{pascalCase name}} = (id: number | string) =>
+  api<void>(`/{{plural}}/${id}`, { method: "DELETE" });

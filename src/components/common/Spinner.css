@@ -1,0 +1,15 @@
+@keyframes starter-spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes starter-spinner-fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,8 @@
+export interface {{pascalCase name}} {
+  id: number;
+  name: string;
+  description: string;
+  // TODO: add or replace fields for your resource
+}
+
+export type Create{{pascalCase name}}Input = Omit<{{pascalCase name}}, "id">;
